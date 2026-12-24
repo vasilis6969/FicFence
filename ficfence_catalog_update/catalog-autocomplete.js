@@ -109,13 +109,7 @@
     { title: 'Bloodborne', kind: 'Game', total: 20, unit: 'Boss', emoji: '🩸', color: 'pink' },
     { title: 'Life is Strange', kind: 'Game', total: 5, unit: 'Episode', emoji: '📷', color: 'mint' },
 
-    // Podcasts
-    { title: 'Serial', kind: 'Podcast', total: 12, unit: 'Episode', emoji: '🎙️', color: 'gold' },
-    { title: 'The Daily', kind: 'Podcast', total: 50, unit: 'Episode', emoji: '🗞️', color: 'mint' },
-    { title: 'Darknet Diaries', kind: 'Podcast', total: 50, unit: 'Episode', emoji: '💻', color: 'pink' },
-    { title: 'The Rest Is History', kind: 'Podcast', total: 50, unit: 'Episode', emoji: '🏛️', color: 'gold' },
-    { title: 'The Magnus Archives', kind: 'Podcast', total: 200, unit: 'Episode', emoji: '👻', color: 'pink' },
-    { title: 'Radiolab', kind: 'Podcast', total: 50, unit: 'Episode', emoji: '🔬', color: 'mint' }
+   
   ];
 
   const css = `

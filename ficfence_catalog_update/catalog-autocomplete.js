@@ -223,7 +223,7 @@
       <div class="field">
         <label for="ffCatalogSearch">Search the catalogue</label>
         <div class="ff-catalog-search"><input id="ffCatalogSearch" type="search" autocomplete="off" placeholder="Try che, att, bre, int…" aria-autocomplete="list" aria-controls="ffCatalogResults"></div>
-        <div class="ff-catalog-results" id="ffCatalogResults" role="listbox"><div class="ff-catalog-message">Type at least 3 letters to see matching anime, shows, movies, manga, books, games and s.</div></div>
+        <div class="ff-catalog-results" id="ffCatalogResults" role="listbox"><div class="ff-catalog-message">Start typing to discover movies, TV shows, anime, manga, books and games.</div>
       </div>
       <div class="ff-catalog-selected" id="ffCatalogSelected" hidden>
         <div class="ff-catalog-emoji" id="ffSelectedEmoji">🎬</div>

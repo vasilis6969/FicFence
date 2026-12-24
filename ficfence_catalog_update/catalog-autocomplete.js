@@ -236,7 +236,7 @@
         <input type="hidden" name="kind" id="ffKindValue">
         <input type="hidden" name="unit" id="ffUnitValue">
         <div class="form-grid">
-          <div class="field"><label for="ffTotal">Total units</label><input id="ffTotal" name="total" type="number" min="1" max="10000" value="12" required></div>
+          <div class="field"><label for="ffTotal">Total units</label><input id="ffTotal" name="total" type="number" min="1" max="10000" value="12" required readonly></div>
           <div class="field"><label for="ffProgress">Your current progress</label><input id="ffProgress" name="progress" type="number" min="0" max="10000" value="0" required></div>
         </div>
         <div class="ff-catalog-manual" id="ffManualFields" hidden>
@@ -291,8 +291,11 @@
     document.getElementById('ffTitleValue').value = item.title;
     document.getElementById('ffKindValue').value = item.kind;
     document.getElementById('ffUnitValue').value = item.unit;
-    document.getElementById('ffTotal').value = item.total;
-    document.getElementById('ffTotal').max = 10000;
+    const totalInput = document.getElementById('ffTotal');
+totalInput.value = item.total;
+totalInput.readOnly = true;
+totalInput.min = item.total;
+totalInput.max = item.total;
     document.getElementById('ffProgress').value = 0;
     document.getElementById('ffProgress').max = item.total;
     document.getElementById('ffSelectedEmoji').textContent = item.emoji;
@@ -310,6 +313,10 @@
   function enableManualMode() {
     const panel = document.getElementById('ffManualFields');
     const isOpening = panel.hidden;
+   const totalInput = document.getElementById('ffTotal');
+totalInput.readOnly = !isOpening;
+totalInput.min = 1;
+totalInput.max = 10000;
     panel.hidden = !isOpening;
     document.getElementById('ffManualToggle').textContent = isOpening ? 'Use catalogue instead' : 'Can’t find it? Add manually';
     document.getElementById('ffCatalogSelected').hidden = true;
@@ -478,7 +485,7 @@
       showToast('That title is already in your personal library.');
       return;
     }
-    const selectedCatalogItem = CATALOG.find(item => norm(item.title) === norm(title) && item.kind === kind);
+    const media = getOrCreateCatalogEntry(selectedCatalogItem || { title, kind, total, unit, emoji: '🎬', color: '' }); // Use the editable totals and unit chosen in the modal, while preserving the catalogue artwork. media.total = total; media.unit = unit; media.lastUpdatedAt = Date.now();
     const media = getOrCreateCatalogEntry(selectedCatalogItem || { title, kind, total, unit, emoji: '🎬', color: '' });
     // Use the editable totals and unit chosen in the modal, while preserving the catalogue artwork.
     media.total = total; media.unit = unit; media.lastUpdatedAt = Date.now();

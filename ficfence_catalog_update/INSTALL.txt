@@ -1,0 +1,48 @@
+FICFENCE CATALOG AUTOCOMPLETE — INSTALLATION
+
+This update is an add-on. Do NOT replace or delete your existing index.html.
+It preserves the current app's posts, likes, comments, progress and Alex's saved
+library (including titles you previously added in this browser).
+
+WHAT IT ADDS
+- Search suggestions after typing 3 or more letters.
+- 98 starter titles across anime, TV, movies, manga, books, games and podcasts.
+- Automatically fills category and progress unit when a title is selected.
+- Editable total units, because catalogue totals can change or vary by edition.
+- A manual-entry fallback for titles not in the starter catalogue.
+- Movie and Podcast filters in My Library.
+- Personal demo libraries: Alex keeps the existing browser library; Michael and
+  James get different sample interests and their own title lists.
+- “Pick up where you left off” shows the active profile's unfinished titles,
+  with recently added/updated items first.
+
+INSTALL STEPS
+1) Upload catalog-autocomplete.js to the ROOT of your FicFence GitHub repository:
+   Add file -> Upload files -> choose catalog-autocomplete.js -> Commit changes.
+
+2) Open the existing index.html in GitHub and click the pencil (Edit) button.
+
+3) Press Ctrl+F and search for: </body>
+
+4) Add this line immediately ABOVE </body> (not inside the existing inline script):
+   <script src="catalog-autocomplete.js"></script>
+
+5) Commit changes.
+
+6) Open https://vasilis6969.github.io/FicFence/ and press Ctrl+Shift+R.
+
+HOW TO USE
+- Open My Library and click Add a title.
+- Type at least 3 letters, for example: che, bre, int, att, vin.
+- Choose a result. Its category and progress unit are filled in automatically.
+- Adjust total units if needed, enter current progress, then click Add to library.
+- If a title is missing, choose “Can’t find it? Add manually”.
+
+NOTES
+- The catalogue is a local curated starter list, not a live external database.
+- If Chernobyl is already in Alex's saved library, it will appear as “Already added”
+  for Alex. Switch to Michael or James to add it to their personal list if desired.
+- Demo profiles and data are still stored in this browser only. They are not real
+  accounts and do not synchronize across different devices.
+- Catalogue episode/chapter totals are editable starting estimates. Check and adjust
+  them when adding a title, especially for ongoing series, podcasts and games.

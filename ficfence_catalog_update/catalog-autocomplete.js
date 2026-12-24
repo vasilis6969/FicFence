@@ -468,38 +468,69 @@ totalInput.max = 10000;
 
   // Save a selected catalogue result using FicFence's existing data model.
   // This preserves the user's existing library, posts, likes, comments and progress.
-  document.addEventListener('submit', event => {
-    const form = event.target;
-    if (!(form instanceof HTMLFormElement) || form.id !== 'titleForm') return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
+document.addEventListener('submit', event => {
+  const form = event.target;
+  if (!(form instanceof HTMLFormElement) || form.id !== 'titleForm') return;
 
-    const data = new FormData(form);
-    const title = String(data.get('title') || '').trim();
-    const kind = String(data.get('kind') || '').trim();
-    const unit = String(data.get('unit') || '').trim();
-    const total = Math.max(1, Math.min(10000, Number(data.get('total')) || 1));
-    const progress = Math.min(total, Math.max(0, Number(data.get('progress')) || 0));
-    if (!title || !kind || !unit) { showToast('Choose a catalogue title or enter a custom title first.'); return; }
-    if (alreadyAdded({ title, kind })) {
-      showToast('That title is already in your personal library.');
-      return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+
+  const data = new FormData(form);
+  const title = String(data.get('title') || '').trim();
+  const kind = String(data.get('kind') || '').trim();
+
+  const manualMode = !document.getElementById('ffManualFields').hidden;
+
+  const selectedCatalogItem = manualMode ? null : CATALOG.find(
+    item => norm(item.title) === norm(title) && item.kind === kind
+  );
+
+  const unit = selectedCatalogItem
+    ? selectedCatalogItem.unit
+    : String(data.get('unit') || '').trim();
+
+  const total = selectedCatalogItem
+    ? Number(selectedCatalogItem.total)
+    : Math.max(1, Math.min(10000, Number(data.get('total')) || 1));
+
+  const progress = Math.min(
+    total,
+    Math.max(0, Number(data.get('progress')) || 0)
+  );
+
+  if (!title || !kind || !unit) {
+    showToast('Choose a catalogue title or enter a custom title first.');
+    return;
+  }
+
+  if (alreadyAdded({ title, kind })) {
+    showToast('That title is already in your personal library.');
+    return;
+  }
+
+  const media = getOrCreateCatalogEntry(
+    selectedCatalogItem || {
+      title, kind, total, unit, emoji: '🎬', color: ''
     }
-    const media = getOrCreateCatalogEntry(selectedCatalogItem || { title, kind, total, unit, emoji: '🎬', color: '' }); // Use the editable totals and unit chosen in the modal, while preserving the catalogue artwork. media.total = total; media.unit = unit; media.lastUpdatedAt = Date.now();
-    const media = getOrCreateCatalogEntry(selectedCatalogItem || { title, kind, total, unit, emoji: '🎬', color: '' });
-    // Use the editable totals and unit chosen in the modal, while preserving the catalogue artwork.
-    media.total = total; media.unit = unit; media.lastUpdatedAt = Date.now();
-    if (!userLibraries[activeUser()]) userLibraries[activeUser()] = [];
-    userLibraries[activeUser()].push(media.id);
-    if (!state.progress[activeUser()]) state.progress[activeUser()] = {};
-    state.progress[activeUser()][media.id] = progress;
-    saveUserLibraries();
-    saveState();
-    closeModal();
-    renderAll();
-    navigateTo('library');
-    showToast(`${title} added to ${activeProfile().name}'s library.`);
-  }, true);
+  );
+
+  media.total = total;
+  media.unit = unit;
+  media.lastUpdatedAt = Date.now();
+
+  if (!userLibraries[activeUser()]) userLibraries[activeUser()] = [];
+  userLibraries[activeUser()].push(media.id);
+
+  if (!state.progress[activeUser()]) state.progress[activeUser()] = {};
+  state.progress[activeUser()][media.id] = progress;
+
+  saveUserLibraries();
+  saveState();
+  closeModal();
+  renderAll();
+  navigateTo('library');
+  showToast(`${title} added to ${activeProfile().name}'s library.`);
+}, true);
 
   // Keep the Home "Pick up where you left off" panel in sync with newly added titles.
   const originalRenderHome = window.renderHome;

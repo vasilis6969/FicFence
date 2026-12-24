@@ -219,11 +219,11 @@
     modal.innerHTML = `
       <div class="eyebrow">EXPAND YOUR LIBRARY</div>
       <h2>Find entertainment</h2>
-      <p class="muted" style="font-size:11px;line-height:1.5;margin:-8px 0 14px">Start typing at least three letters. Choose a result to fill in its category and progress unit automatically.</p>
+      <p class="muted" style="font-size:11px;line-height:1.5;margin:-8px 0 14px">Start typing to discover matching entertainment titles. Choose a result to fill in its category and progress unit automatically.</p>
       <div class="field">
         <label for="ffCatalogSearch">Search the catalogue</label>
         <div class="ff-catalog-search"><input id="ffCatalogSearch" type="search" autocomplete="off" placeholder="Try che, att, bre, int…" aria-autocomplete="list" aria-controls="ffCatalogResults"></div>
-        <div class="ff-catalog-results" id="ffCatalogResults" role="listbox"><div class="ff-catalog-message">Type at least 3 letters to see matching anime, shows, movies, manga, books, games and podcasts.</div></div>
+        <div class="ff-catalog-results" id="ffCatalogResults" role="listbox"><div class="ff-catalog-message">Type at least 3 letters to see matching anime, shows, movies, manga, books, games and s.</div></div>
       </div>
       <div class="ff-catalog-selected" id="ffCatalogSelected" hidden>
         <div class="ff-catalog-emoji" id="ffSelectedEmoji">🎬</div>
@@ -242,7 +242,7 @@
         <div class="ff-catalog-manual" id="ffManualFields" hidden>
           <div class="field"><label for="ffManualTitle">Title name</label><input id="ffManualTitle" type="text" maxlength="70" placeholder="Enter a title not found in the catalogue"></div>
           <div class="form-grid">
-            <div class="field"><label for="ffManualKind">Category</label><select id="ffManualKind"><option>Anime</option><option>TV show</option><option>Movie</option><option>Manga</option><option>Book</option><option>Game</option><option>Podcast</option></select></div>
+            <div class="field"><label for="ffManualKind">Category</label><select id="ffManualKind"><option>Anime</option><option>TV show</option><option>Movie</option><option>Manga</option><option>Book</option><option>Game</option></select></div>
             <div class="field"><label for="ffManualUnit">Progress unit</label><select id="ffManualUnit"><option>Episode</option><option>Film</option><option>Chapter</option><option>Mission</option><option>Page</option><option>Quest</option><option>Part</option><option>Area</option><option>Day</option><option>Boss</option></select></div>
           </div>
         </div>
@@ -260,8 +260,8 @@
     const results = document.getElementById('ffCatalogResults');
     if (!results) return;
     const q = norm(query);
-    if (q.length < 3) {
-      results.innerHTML = '<div class="ff-catalog-message">Keep typing — enter at least 3 letters to search.</div>';
+    if (q.length < 1) {
+      results.innerHTML = '<div class="ff-catalog-message">Start typing to see matching titles.</div>';
       return;
     }
     const matches = CATALOG
@@ -362,7 +362,7 @@
   // Add filters for the two supported categories not present in the original toolbar.
   const filters = document.getElementById('libraryFilters');
   if (filters) {
-    [['Movie', 'Movies'], ['Podcast', 'Podcasts']].forEach(([kind, label]) => {
+    [['Movie', 'Movies']].forEach(([kind, label]) => {
       if (!filters.querySelector(`[data-kind="${kind}"]`)) {
         const button = document.createElement('button');
         button.type = 'button';
@@ -448,7 +448,7 @@
 
   document.addEventListener('change', event => {
     if (event.target.id === 'ffManualKind') {
-      const unitByKind = { 'Anime': 'Episode', 'TV show': 'Episode', 'Movie': 'Film', 'Manga': 'Chapter', 'Book': 'Chapter', 'Game': 'Mission', 'Podcast': 'Episode' };
+      const unitByKind = { 'Anime': 'Episode', 'TV show': 'Episode', 'Movie': 'Film', 'Manga': 'Chapter', 'Book': 'Chapter', 'Game': 'Mission' };
       document.getElementById('ffManualUnit').value = unitByKind[event.target.value] || 'Episode';
       document.getElementById('ffKindValue').value = event.target.value;
       document.getElementById('ffUnitValue').value = document.getElementById('ffManualUnit').value;
